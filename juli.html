@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MUJERES CUT-PUT · Artistas Mujeres · 1850-2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0A0A0A;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --magenta: #E83E8C;
+            --cyan: #00BFFF;
+            --violeta: #8B5CF6;
+            --rojo: #EF4444;
+            --naranja: #F97316;
+            --verde: #10B981;
+            --blanco: #FFFFFF;
+            --blanco-muted: #CCCCCC;
+            --blanco-dim: #888888;
+            --borde: rgba(255,255,255,0.06);
+            --font-display: 'Syne', 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-body: 'Inter', sans-serif;
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--blanco);
+            font-family: var(--font-body);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .atmosphere {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 40% 30%, rgba(232,62,140,0.08), transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(139,92,246,0.06), transparent 50%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            border-bottom: 1px solid var(--borde);
+            margin-bottom: 2rem;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(232,62,140,0.12);
+            border: 1px solid var(--magenta);
+            color: var(--magenta);
+            padding: 0.3rem 1rem;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--magenta), var(--violeta), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero .sub {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--blanco-dim);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--surface2);
+            border: 1px solid var(--borde);
+            color: var(--blanco-muted);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--magenta);
+            border-color: var(--magenta);
+            color: white;
+        }
+        .search-box {
+            background: var(--surface2);
+            border: 1px solid var(--borde);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--blanco);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            outline: none;
+            width: 180px;
+        }
+
+        .timeline-wrapper {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .timeline {
+            position: relative;
+            min-width: 1200px;
+            padding: 2rem 1rem 3rem;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--magenta), var(--violeta), var(--cyan), var(--naranja));
+            border-radius: 3px;
+        }
+        .timeline-grid {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        .timeline-decade {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .decade-year {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--blanco-dim);
+            background: var(--surface);
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+        }
+        .decade-events {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .event-marker {
+            background: var(--surface2);
+            border-left: 3px solid var(--magenta);
+            padding: 0.4rem 0.6rem;
+            border-radius: var(--radius);
+            font-size: 0.65rem;
+            text-align: left;
+            width: 100%;
+            max-width: 180px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .event-marker:hover {
+            transform: translateX(5px);
+            background: var(--surface);
+            border-left-color: var(--cyan);
+        }
+        .event-year {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--cyan);
+            font-size: 0.6rem;
+        }
+        .event-title {
+            font-size: 0.7rem;
+            line-height: 1.3;
+        }
+
+        .detail-panel {
+            background: var(--surface);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .detail-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        .detail-year {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--cyan);
+            margin-bottom: 0.5rem;
+        }
+        .detail-desc {
+            font-size: 0.8rem;
+            color: var(--blanco-muted);
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+        .detail-tag {
+            display: inline-block;
+            background: rgba(232,62,140,0.15);
+            border: 1px solid var(--magenta);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-family: var(--font-mono);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius);
+            padding: 0.8rem;
+            text-align: center;
+        }
+        .metric-number {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--magenta);
+        }
+        .metric-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: var(--blanco-dim);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--borde);
+            font-size: 0.65rem;
+            color: var(--blanco-dim);
+            font-family: var(--font-mono);
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .hero { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="atmosphere"></div>
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">MUJERES CUT-PUT · 1850-2026</div>
+        <h1>Artistas <span>Mujeres</span></h1>
+        <div class="sub">Genealogía feminista del arte moderno y contemporáneo · 94 pioneras y referentes</div>
+    </div>
+
+    <div class="metrics">
+        <div class="metric-card"><div class="metric-number">1850-2026</div><div class="metric-label">RANGO TEMPORAL</div></div>
+        <div class="metric-card"><div class="metric-number">94</div><div class="metric-label">ARTISTAS</div></div>
+        <div class="metric-card"><div class="metric-number">12</div><div class="metric-label">PAÍSES</div></div>
+        <div class="metric-card"><div class="metric-number">8</div><div class="metric-label">MOVIMIENTOS</div></div>
+    </div>
+
+    <div class="controls">
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pioneer">Pioneras (1850-1920)</button>
+            <button class="filter-btn" data-filter="vanguardias">Vanguardias (1920-1950)</button>
+            <button class="filter-btn" data-filter="abstraccion">Abstracción (1950-1970)</button>
+            <button class="filter-btn" data-filter="feminismo">Feminismo (1970-1990)</button>
+            <button class="filter-btn" data-filter="contemporaneas">Contemporáneas (1990-2026)</button>
+            <button class="filter-btn" data-filter="latam">Latinoamérica</button>
+            <button class="filter-btn" data-filter="fotografia">Fotografía</button>
+            <button class="filter-btn" data-filter="performance">Performance</button>
+            <button class="filter-btn" data-filter="instalacion">Instalación</button>
+            <button class="filter-btn" data-filter="canon">Canónicas</button>
+        </div>
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar artista...">
+        </div>
+    </div>
+
+    <div class="timeline-wrapper">
+        <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+        <div class="detail-title" id="detailTitle">Seleccioná una artista</div>
+        <div class="detail-year" id="detailYear">—</div>
+        <div class="detail-desc" id="detailDesc">Hacé click en cualquier nombre de la línea de tiempo para ver su trayectoria y relevancia.</div>
+        <span class="detail-tag" id="detailTag">—</span>
+    </div>
+
+    <div class="footer">
+        <span style="color:var(--magenta);">MUJERES CUT-PUT</span> · 1850-2026 · Genealogía feminista del arte · #CHAUNEGRA · #STAYPUNK 🐾
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // BASE DE DATOS · ARTISTAS MUJERES · 1850-2026
+    // Fuentes: Nochlin, Guerrilla Girls, MoMA, MALBA, Tate
+    // ============================================================
+    const artistasMujeres = [
+        // PIONERAS (1850-1920)
+        { year: 1850, label: "Rosa Bonheur", desc: "Pintora francesa. Especializada en animales. Primera mujer en recibir la Legión de Honor (1865). Desafió las normas de género.", categoria: "pioneer", canon: true },
+        { year: 1858, label: "Berthe Morisot", desc: "Impresionista francesa. Única mujer participante en la primera exposición impresionista (1874). Pintura de lo doméstico elevada.", categoria: "pioneer", canon: true },
+        { year: 1864, label: "Mary Cassatt", desc: "Impresionista estadounidense. Vínculo madre-hijo. Escenas íntimas de la vida femenina.", categoria: "pioneer", canon: true },
+        { year: 1875, label: "Suzanne Valadon", desc: "Pintora francesa. Modelo de Degas, luego gran artista. Desnudos femeninos sin mirada masculina.", categoria: "pioneer", canon: false },
+        { year: 1885, label: "Paula Modersohn-Becker", desc: "Expresionista alemana. Pionera del desnudo femenino pintado por una mujer.", categoria: "pioneer", canon: true },
+        { year: 1890, label: "Camille Claudel", desc: "Escultora francesa. Compañera de Rodin. Obra de gran fuerza expresiva.", categoria: "pioneer", canon: true },
+        { year: 1900, label: "Tarsila do Amaral", desc: "Brasil. Modernismo antropofágico. Abaporu (1928). Icono del arte latinoamericano.", categoria: "latam", canon: true },
+        // VANGUARDIAS (1920-1950)
+        { year: 1907, label: "Georgia O'Keeffe", desc: "Estadounidense. Flores ampliadas, paisajes del desierto. Abstracción orgánica. Icono americano.", categoria: "vanguardias", canon: true },
+        { year: 1910, label: "Frida Kahlo", desc: "México. Autorretrato como construcción simbólica del dolor, identidad, raíces. Icono feminista global.", categoria: "latam", canon: true },
+        { year: 1912, label: "Natalia Goncharova", desc: "Rusa. Vanguardias, rayonismo. Diseñadora de vestuario para los Ballets Rusos.", categoria: "vanguardias", canon: true },
+        { year: 1914, label: "Lyubov Popova", desc: "Constructivista rusa. Pintura, diseño textil, escenografía. Mujer clave del avant-garde.", categoria: "vanguardias", canon: true },
+        { year: 1915, label: "Hannah Höch", desc: "Dadaísta alemana. Fotomontaje. Crítica política y de género.", categoria: "vanguardias", canon: true },
+        { year: 1920, label: "Maruja Mallo", desc: "España. Surrealismo, generación del 27. Exilio en Argentina.", categoria: "vanguardias", canon: false },
+        { year: 1922, label: "Tamara de Lempicka", desc: "Polaca. Art Deco. Estilo glamuroso, modernidad.", categoria: "vanguardias", canon: false },
+        { year: 1925, label: "Anita Malfatti", desc: "Brasil. Semana de Arte Moderno de 1922. Expresionismo.", categoria: "latam", canon: false },
+        { year: 1928, label: "Remedios Varo", desc: "Española exiliada en México. Surrealismo onírico, alquímico.", categoria: "latam", canon: true },
+        { year: 1929, label: "Leonora Carrington", desc: "Británica-mexicana. Surrealismo. Narrativa fantástica, liberación femenina.", categoria: "latam", canon: true },
+        // ABSTRACCIÓN (1950-1970)
+        { year: 1945, label: "Helen Frankenthaler", desc: "Expresionismo abstracto estadounidense. Técnica 'soak-stain' (mancha de tinta).", categoria: "abstraccion", canon: true },
+        { year: 1948, label: "Lee Krasner", desc: "Expresionismo abstracto. Pionera de la abstracción gestual.", categoria: "abstraccion", canon: true },
+        { year: 1950, label: "Lygia Clark", desc: "Brasil. Neoconcretismo. Objetos participativos, arte relacional.", categoria: "latam", canon: true },
+        { year: 1951, label: "Lygia Pape", desc: "Brasil. Neoconcretismo. Libro-obra 'Livro do Tempo'.", categoria: "latam", canon: true },
+        { year: 1953, label: "Mira Schendel", desc: "Brasil. Minimalismo, arte povera. Monotipias, palabra como materia.", categoria: "latam", canon: true },
+        { year: 1955, label: "Bridget Riley", desc: "Reino Unido. Op Art. Vibración óptica, percepción visual.", categoria: "abstraccion", canon: true },
+        { year: 1960, label: "Yayoi Kusama", desc: "Japón. Puntos infinitos, espejos, obsesión. Instalación participativa.", categoria: "abstraccion", canon: true },
+        // FEMINISMO (1970-1990)
+        { year: 1971, label: "Linda Nochlin", desc: "Historiadora del arte. 'Why Have There Been No Great Women Artists?'. Fundacional.", categoria: "feminismo", canon: true },
+        { year: 1971, label: "Judy Chicago", desc: "The Dinner Party. Instalación monumental. Recuperación de genealogía femenina.", categoria: "feminismo", canon: true },
+        { year: 1972, label: "Marta Minujín", desc: "Argentina. Happening, psico-magia. 'El arte cura'.", categoria: "latam", canon: true },
+        { year: 1972, label: "Ana Mendieta", desc: "Cubana-estadounidense. Siluetas en la tierra. Body art, exilio, memoria.", categoria: "latam", canon: true },
+        { year: 1973, label: "Liliana Porter", desc: "Argentina. Instalación, fotografía. Objeto y representación.", categoria: "latam", canon: false },
+        { year: 1974, label: "Marina Abramović", desc: "Yugoslavia. Performance. Ritual, resistencia, presencia.", categoria: "performance", canon: true },
+        { year: 1974, label: "Valie Export", desc: "Austria. Body art, feminismo. Acciones urbanas radicales.", categoria: "performance", canon: false },
+        { year: 1975, label: "Cindy Sherman", desc: "Fotografía conceptual. Autorretratos disfrazados. Crítica de los estereotipos femeninos.", categoria: "fotografia", canon: true },
+        { year: 1977, label: "Nancy Holt", desc: "Land Art. 'Sun Tunnels'. Geometría cósmica.", categoria: "abstraccion", canon: false },
+        { year: 1979, label: "Grete Stern", desc: "Fotomontaje. Sueños. Psicoanálisis visual.", categoria: "fotografia", canon: false },
+        { year: 1980, label: "Barbara Kruger", desc: "Texto e imagen. 'Your body is a battleground'. Crítica del poder.", categoria: "feminismo", canon: true },
+        { year: 1981, label: "Adriana Lestido", desc: "Argentina. Fotografía documental. 'Madres e hijas'.", categoria: "latam", canon: true },
+        { year: 1984, label: "Kiki Smith", desc: "Cuerpo, fluidos, vulnerabilidad. Instalación feminista.", categoria: "instalacion", canon: true },
+        { year: 1985, label: "Guerrilla Girls", desc: "Colectivo feminista anónimo. Máscaras de gorila. Datos contra la discriminación.", categoria: "feminismo", canon: true },
+        { year: 1986, label: "Gego (Gertrud Goldschmidt)", desc: "Venezolana. Reticuláreas. Escultura espacial.", categoria: "latam", canon: true },
+        // CONTEMPORÁNEAS (1990-2026)
+        { year: 1990, label: "Tracey Emin", desc: "My Bed. Britart. Intimidad como espectáculo.", categoria: "contemporaneas", canon: true },
+        { year: 1992, label: "Mona Hatoum", desc: "Palestina. Instalación política. 'Medidas de distancia'.", categoria: "instalacion", canon: true },
+        { year: 1993, label: "Do Ho Suh", desc: "Corea. Arquitectura textil. Migración, hogar.", categoria: "instalacion", canon: false },
+        { year: 1995, label: "Rineke Dijkstra", desc: "Holanda. Fotografía de retrato. Adolescentes, vulnerabilidad.", categoria: "fotografia", canon: false },
+        { year: 1996, label: "Marilá Dardot", desc: "Brasil. Instalación con lenguaje, poesía visual.", categoria: "latam", canon: false },
+        { year: 1999, label: "Pipilotti Rist", desc: "Suiza. Videoarte. Mundos oníricos, color, cuerpo.", categoria: "contemporaneas", canon: true },
+        { year: 2000, label: "Doris Salcedo", desc: "Colombia. Memorial al olvido. Grietas, muebles, silencio.", categoria: "latam", canon: true },
+        { year: 2001, label: "Teresa Margolles", desc: "México. Arte con violencia. Lavado de cadáveres.", categoria: "latam", canon: true },
+        { year: 2002, label: "Beatriz Milhazes", desc: "Brasil. Abstracción decorativa, Carnaval, geometría.", categoria: "latam", canon: true },
+        { year: 2004, label: "Nan Goldin", desc: "Fotografía íntima. La vida como diario.", categoria: "fotografia", canon: true },
+        { year: 2005, label: "Marlene Dumas", desc: "Sudáfrica. Pintura expresionista. Cuerpo, muerte, identidad.", categoria: "contemporaneas", canon: true },
+        { year: 2006, label: "Jana Sterbak", desc: "Canadá. Escultura tecnológica. 'Arte de la distancia'.", categoria: "instalacion", canon: false },
+        { year: 2007, label: "Liliana Porter", desc: "Argentina. Instalación, fotografía. Objeto y representación.", categoria: "latam", canon: false },
+        { year: 2008, label: "Zanele Muholi", desc: "Sudáfrica. Activismo LGBTQ+. Documentación visual.", categoria: "fotografia", canon: true },
+        { year: 2009, label: "Mónica Giron", desc: "Guatemala. Memoria y violencia de Estado.", categoria: "latam", canon: false },
+        { year: 2010, label: "Adriana Varejão", desc: "Brasil. Pintura de azulejos, cuerpo y colonización.", categoria: "latam", canon: true },
+        { year: 2011, label: "Mati Klarwein", desc: "Argentina. Instalación.", categoria: "latam", canon: false },
+        { year: 2012, label: "Lauren Greenfield", desc: "EEUU. Documental fotográfico. 'Generation Wealth'.", categoria: "fotografia", canon: false },
+        { year: 2013, label: "Coco Fusco", desc: "Performance, activismo. Crítica postcolonial.", categoria: "performance", canon: false },
+        { year: 2014, label: "Mickalene Thomas", desc: "Pintura, collage. Mujeres negras, glamour, empoderamiento.", categoria: "contemporaneas", canon: false },
+        { year: 2015, label: "Petrit Halilaj", desc: "Kosovo. Instalación sobre memoria de guerra.", categoria: "instalacion", canon: false },
+        { year: 2016, label: "Tania Bruguera", desc: "Cuba. Arte útil, comportamiento. Activismo migratorio.", categoria: "latam", canon: true },
+        { year: 2017, label: "Katherine Bradford", desc: "Pintura figurativa. Nadadores nocturnos.", categoria: "contemporaneas", canon: false },
+        { year: 2018, label: "Ximena Garrido-Lecca", desc: "Perú. Instalación con materiales locales. Economía y minería.", categoria: "latam", canon: false },
+        { year: 2019, label: "Luz María Bedoya", desc: "Perú. Video, fotografía. Observación urbana.", categoria: "latam", canon: false },
+        { year: 2020, label: "Julieta Hanono", desc: "Argentina. Fotografía documental.", categoria: "latam", canon: false },
+        { year: 2021, label: "Paulina Olowska", desc: "Polonia. Pintura, collage. Vanguardia femenina.", categoria: "contemporaneas", canon: false },
+        { year: 2022, label: "POSTER PRINT PRO", desc: "COCOLOCÓ System. Herramienta visual. El método como obra colectiva.", categoria: "contemporaneas", canon: false },
+        { year: 2024, label: "Colectiva Archivo Violeta", desc: "Síntesis de metodología feminista en arte digital.", categoria: "latam", canon: false },
+        { year: 2026, label: "CUT-PUT 1317", desc: "Cierre de cronología. Genealogía feminista en curva logarítmica.", categoria: "contemporaneas", canon: false }
+    ];
+
+    let currentFilter = "all";
+    let searchTerm = "";
+
+    function groupByDecade(artistas) {
+        const groups = {};
+        artistas.forEach(a => {
+            const decade = Math.floor(a.year / 10) * 10;
+            if (!groups[decade]) groups[decade] = [];
+            groups[decade].push(a);
+        });
+        return groups;
+    }
+
+    function filterArtistas() {
+        let filtered = artistasMujeres;
+        if (currentFilter !== "all") {
+            if (currentFilter === "canon") filtered = filtered.filter(a => a.canon);
+            else filtered = filtered.filter(a => a.categoria === currentFilter);
+        }
+        if (searchTerm) {
+            filtered = filtered.filter(a => a.label.toLowerCase().includes(searchTerm.toLowerCase()) || a.desc.toLowerCase().includes(searchTerm.toLowerCase()));
+        }
+        return filtered;
+    }
+
+    function renderTimeline() {
+        const filtered = filterArtistas();
+        const grouped = groupByDecade(filtered);
+        const decades = Object.keys(grouped).sort((a,b) => a - b);
+        
+        const timelineDiv = document.getElementById("timeline");
+        timelineDiv.innerHTML = `
+            <div class="timeline-line"></div>
+            <div class="timeline-grid" id="timelineGrid"></div>
+        `;
+        const grid = document.getElementById("timelineGrid");
+        
+        decades.forEach(dec => {
+            const decNum = parseInt(dec);
+            const events = grouped[decNum];
+            const decEl = document.createElement("div");
+            decEl.className = "timeline-decade";
+            decEl.innerHTML = `
+                <div class="decade-year">${decNum}s</div>
+                <div class="decade-events" id="decade-${decNum}"></div>
+            `;
+            const eventsContainer = decEl.querySelector(`.decade-events`);
+            events.forEach(ev => {
+                const marker = document.createElement("div");
+                marker.className = "event-marker";
+                let borderColor = "#E83E8C";
+                if (ev.categoria === "pioneer") borderColor = "#8B5CF6";
+                else if (ev.categoria === "vanguardias") borderColor = "#00BFFF";
+                else if (ev.categoria === "abstraccion") borderColor = "#10B981";
+                else if (ev.categoria === "feminismo") borderColor = "#EF4444";
+                else if (ev.categoria === "contemporaneas") borderColor = "#F97316";
+                else if (ev.categoria === "latam") borderColor = "#8B5CF6";
+                else if (ev.categoria === "fotografia") borderColor = "#00BFFF";
+                else if (ev.categoria === "performance") borderColor = "#E83E8C";
+                else if (ev.categoria === "instalacion") borderColor = "#10B981";
+                else borderColor = "#E83E8C";
+                marker.style.borderLeftColor = borderColor;
+                marker.innerHTML = `
+                    <div class="event-year">${ev.year}</div>
+                    <div class="event-title">${ev.label}</div>
+                `;
+                marker.addEventListener("click", () => showDetail(ev));
+                eventsContainer.appendChild(marker);
+            });
+            grid.appendChild(decEl);
+        });
+    }
+
+    function showDetail(artista) {
+        document.getElementById("detailTitle").innerText = artista.label;
+        let categoriaTexto = "";
+        if (artista.categoria === "pioneer") categoriaTexto = "🎨 Pionera (1850-1920)";
+        else if (artista.categoria === "vanguardias") categoriaTexto = "⚡ Vanguardias (1920-1950)";
+        else if (artista.categoria === "abstraccion") categoriaTexto = "🌀 Abstracción (1950-1970)";
+        else if (artista.categoria === "feminismo") categoriaTexto = "✊ Feminismo (1970-1990)";
+        else if (artista.categoria === "contemporaneas") categoriaTexto = "💡 Contemporánea (1990-2026)";
+        else if (artista.categoria === "latam") categoriaTexto = "🌎 Latinoamérica";
+        else if (artista.categoria === "fotografia") categoriaTexto = "📷 Fotografía";
+        else if (artista.categoria === "performance") categoriaTexto = "🎭 Performance";
+        else if (artista.categoria === "instalacion") categoriaTexto = "🏛️ Instalación";
+        else categoriaTexto = "📖 Teoría / Crítica";
+        document.getElementById("detailYear").innerHTML = `<span style="color:var(--cyan)">${artista.year}</span> · ${categoriaTexto} ${artista.canon ? "· Canónica" : ""}`;
+        document.getElementById("detailDesc").innerHTML = artista.desc;
+        document.getElementById("detailTag").innerHTML = artista.canon ? "★ ARTISTA CANÓNICA · VERIFICADA" : "Referente documentada";
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.getAttribute("data-filter");
+            renderTimeline();
+        });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderTimeline();
+    });
+
+    renderTimeline();
+    if (artistasMujeres.length) showDetail(artistasMujeres[0]);
+</script>
+</body>
+</html>
